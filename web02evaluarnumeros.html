@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Calculadora mayor, mediano y menor</h1>
+    <hr/>
+    <label>Numero 1:</label><br/>
+    <input type="number" id="cajanumero1"/><br/>
+    <label>Numero 2:</label><br/>
+    <input type="number" id="cajanumero2"/><br/>
+    <label>Numero 3:</label><br/>
+    <input type="number" id="cajanumero3"/><br/><br/>
+    <button id="botoncalcular">Calcular</button>
+    <h2 id="mayor"></h2>
+    <h2 id="mediano"></h2>
+    <h2 id="menor"></h2>
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#botoncalcular").click(function() {
+                var numero1 = parseInt($("#cajanumero1").val());
+                var numero2 = parseInt($("#cajanumero2").val());
+                var numero3 = parseInt($("#cajanumero3").val());
+                var mayor, mediano, menor;
+
+                //PRIMER BUCLE CASO DE QUE EL PRIMER NUMERO SEA EL MAYOR
+                if (numero1 >= numero2 && numero1 >= numero3) {
+                    mayor = numero1;
+                    if (numero2 >= numero3) {
+                        mediano = numero2;
+                        menor = numero3;
+                    } else{
+                        mediano = numero3;
+                        menor = numero2;
+                    }
+                }
+
+                //SEGUNDO CASO DE QUE EL SEGUNDO NUMERO SEA EL MAYOR
+                if (numero2 >= numero1 && numero2 >= numero3) {
+                    mayor = numero2;
+                    if (numero1 >= numero3) {
+                        mediano = numero1;
+                        menor = numero3;
+                    } else {
+                        mediano = numero3;
+                        menor = numero1;
+                    }
+                }
+
+                //TERCER BUCLE CASO DE QUE EL TERCER NUMERO SEA EL MAYOR
+                if (numero3 >= numero1 && numero3 >= numero2) {
+                    mayor = numero3;
+                    if (numero1 >= numero2) {
+                        mediano = numero1;
+                        menor = numero2;
+                    } else {
+                        mediano = numero2;
+                        menor = numero1;
+                    }
+                }
+
+                $("#mayor").text("El número mayor es: " + mayor);
+                $("#mediano").text("El número mediano es: " + mediano);
+                $("#menor").text("El número menor es: " + menor);
+            })
+        })
+    </script>
+
+</body>
+</html>
